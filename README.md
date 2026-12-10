@@ -25,9 +25,97 @@
 ```
 from peewee import SqliteDatabase
 ```
+
+
 ----
 
+## install
+```
+pip install geopandas shapely
+```
 
+----
+
+## サンプルコード
+
+### 緯度経度から直線距離を求める
+```
+Pythonでの実装例（ハーバーサイン公式）
+
+プログラミングで実装する場合は、以下のコードで簡単に計算できます。
+python
+import math
+
+def haversine(lat1, lon1, lat2, lon2):
+    R = 6371.0  # 地球の平均半径 (km)
+    
+    # 緯度・経度をラジアンに変換
+    phi1, phi2 = math.radians(lat1), math.radians(lat2)
+    dphi = math.radians(lat2 - lat1)
+    dlambda = math.radians(lon2 - lon1)
+    
+    a = math.sin(dphi / 2)**2 + math.cos(phi1) * math.cos(phi2) * math.sin(dlambda / 2)**2
+    c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+    
+    return R * c
+
+# 例：東京駅と大阪駅の距離
+print(f"{haversine(35.6812, 139.7671, 34.7024, 135.4959):.2f} km")
+```
+
+### 日本の陸地からランダムな緯度経度を取得する関数
+```
+import random
+import geopandas as gpd
+from shapely.geometry import Point
+
+# 世界の国境データ（50m中解像度）から日本のポリゴンだけをあらかじめ取得
+URL = "https://naciscdn.org"
+_world = gpd.read_file(URL)
+JAPAN_POLYGON = _world[_world['NAME'] == 'Japan'].geometry.union_all()
+
+def get_random_japan_land_coords(n=1, main_islands_only=False):
+    """
+    日本の陸地（地上）からランダムな緯度・経度を生成する
+    
+    Parameters:
+        n (int): 生成する座標の数
+        main_islands_only (bool): 
+            True の場合、北海道〜九州周辺に限定（生成速度が速い）
+            False の場合、沖縄・小笠原諸島など日本全域を含める
+            
+    Returns:
+        list of tuple: [(緯度, 経度), ...] のリスト
+    """
+    if main_islands_only:
+        # 北海道〜九州周辺を囲む範囲（海が少なくヒット率が高い）
+        min_lat, max_lat = 30.0, 45.6
+        min_lon, max_lon = 129.0, 145.9
+    else:
+        # 日本全域（沖ノ鳥島〜択捉島、与那国島〜南鳥島）
+        min_lat, max_lat = 20.4, 45.6
+        min_lon, max_lon = 122.9, 154.0
+
+    results = []
+    while len(results) < n:
+        lat = random.uniform(min_lat, max_lat)
+        lon = random.uniform(min_lon, max_lon)
+        
+        # Shapelyは (経度, 緯度) の順で指定
+        if JAPAN_POLYGON.contains(Point(lon, lat)):
+            results.append((lat, lon))
+            
+    return results
+
+# --- 使用例 ---
+# 日本の地上からランダムに5地点を取得
+coords = get_random_japan_land_coords(n=5, main_islands_only=True)
+for i, (lat, lon) in enumerate(coords, 1):
+    print(f"地点{i}: 緯度 {lat:.6f}, 経度 {lon:.6f}")
+
+```
+
+----
 
 
 講義内資料サンプルコード
