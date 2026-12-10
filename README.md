@@ -1,6 +1,5 @@
-# アプリ名: 注文管理アプリ
+# アプリ名: Japan_Destinator(ジャパンディスティネーター JD)
 
-> アプリ名は、プロジェクトの顔でもあるので、適切な命名を行ってください。
 
 ---
 
@@ -158,6 +157,8 @@ for i, (lat, lon) in enumerate(coords, 1):
 
 ----
 
+
+
 ## アピールポイント
 
 > TODO:
@@ -191,3 +192,4 @@ peewee==4.5.3
 $ python app.py
 # Try accessing "http://localhost:8080" in your browser.
 ```
+
