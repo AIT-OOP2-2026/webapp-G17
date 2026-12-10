@@ -104,7 +104,7 @@ print(f"{haversine(35.6812, 139.7671, 34.7024, 135.4959):.2f} km")
 ```
 
 ### 日本の陸地からランダムな緯度経度を取得する関数
-```
+```python
 import random
 import geopandas as gpd
 from shapely.geometry import Point
