@@ -1,7 +1,7 @@
 # アプリ名: Japan_Destinator(ジャパンディスティネーター JD)
 
 
----
+----
 
 ## 概要:  
 ```
@@ -28,12 +28,12 @@
 
 
 ### import（暫定）
-```
+```python
 from peewee import SqliteDatabase
 ```
 
 
-### install
+### 実行してデバッグするんならインストールしてください
 ```
 pip install geopandas shapely
 ```
@@ -42,7 +42,7 @@ pip install geopandas shapely
 ----
 
 ## ディレクトリ
-````
+```
 webapp-G17
  ┣ models
  ┃ ┣ __inti__.py
@@ -70,7 +70,7 @@ webapp-G17
  ┣ .python-version
  ┣ app.py
  ┗ README.md
-````
+```
 
 
 ----
@@ -78,10 +78,6 @@ webapp-G17
 ## サンプルコード
 
 ### 緯度経度から直線距離を求める
-Pythonでの実装例（ハーバーサイン公式）
-
-プログラミングで実装する場合は、以下のコードで簡単に計算できます。
-
 ```python
 import math
 
@@ -157,11 +153,16 @@ for i, (lat, lon) in enumerate(coords, 1):
 
 ----
 
+## 引用
+> TODO: 外部のファイルを使うか使わんか謎なので使ったら追記
+- 日本の県庁所在地の緯度経度がまとまっているcsv等のファイル
 
+
+----
 
 ## アピールポイント
 
-> TODO:
+> TODO: 提出前になにかしら書く
 この部分に、発表に替わる内容を書きます。
 アプリケーション動作のサンプル動画などを貼り付けられると良いです。
 ※動画の貼り付けは、GIFアニメーションなどでも可です。
@@ -171,7 +172,7 @@ for i, (lat, lon) in enumerate(coords, 1):
 
 ## 動作条件: require
 
-> TODO:
+> TODO: 最終的に書く
 
 ```bash
 python 3.14 or higher
