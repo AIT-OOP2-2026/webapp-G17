@@ -76,7 +76,7 @@ import geopandas as gpd
 from shapely.geometry import Point
 
 # 世界の国境データ（50m中解像度）から日本のポリゴンだけをあらかじめ取得
-URL = "https://naciscdn.org"
+URL = "https://naciscdn.org/naturalearth/50m/cultural/ne_50m_admin_0_countries.zip"
 _world = gpd.read_file(URL)
 JAPAN_POLYGON = _world[_world['NAME'] == 'Japan'].geometry.union_all()
 
