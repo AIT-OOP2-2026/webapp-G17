@@ -42,6 +42,40 @@ pip install geopandas shapely
 
 ----
 
+## ディレクトリ
+````
+webapp-G17
+ ┣ models
+ ┃ ┣ __inti__.py
+ ┃ ┣ db.py
+ ┃ ┗ JD.py（情報を管理するテーブルです。仕様の方に詳しく載ってます）
+ ┣ routes
+ ┃ ┣ __init__.py
+ ┃ ┣ JD.py（テーブルのCRUD関係のファイル）
+ ┃ ┣ form.py（登録する名前をテキストボックスを入力＋都道府県のドロップダウンリストから選択しデータベースへ登録する）
+ ┃ ┣ RandomLand.py（日本の陸地からランダムな緯度経度を取得してデータベースへ登録する）
+ ┃ ┗ length.py（緯度経度から直線距離を求めてデータベースへ登録する）
+
+> TODO: cssとか次回追加するときに追記するとこ
+ ┣ static
+
+> TODO: htmlを次回編集するときにいじるとこ
+ ┣ templates
+ 
+ ┣ tests（単体テスト用のファイルをまとめたディレクトリ。routesディレクトリ内同名のファイルに対して実行します）
+ ┃ ┣ JD.py
+ ┃ ┣ form.py
+ ┃ ┣ RandomLand.py
+ ┃ ┗ length.py
+ ┣ .gitignore
+ ┣ .python-version
+ ┣ app.py
+ ┗ README.md
+````
+
+
+----
+
 ## サンプルコード
 
 ### 緯度経度から直線距離を求める
@@ -131,6 +165,9 @@ for i, (lat, lon) in enumerate(coords, 1):
 アプリケーション動作のサンプル動画などを貼り付けられると良いです。
 ※動画の貼り付けは、GIFアニメーションなどでも可です。
 
+
+----
+
 ## 動作条件: require
 
 > TODO:
@@ -142,6 +179,9 @@ python 3.14 or higher
 Flask==3.1.3
 peewee==4.5.3
 ```
+
+
+----
 
 ## 使い方: usage
 
