@@ -79,11 +79,11 @@ webapp-G17
 ## サンプルコード
 
 ### 緯度経度から直線距離を求める
-```
 Pythonでの実装例（ハーバーサイン公式）
 
 プログラミングで実装する場合は、以下のコードで簡単に計算できます。
-python
+
+```python
 import math
 
 def haversine(lat1, lon1, lat2, lon2):
